@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiAppSobreMarcos.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Reserva">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Image Source="hotel.jpg"
+                   HeightRequest="180"
+                   Aspect="AspectFill" />
+
+            <Label Text="App Hotel - Reserva de Quartos"
+                   FontSize="24"
+                   HorizontalOptions="Center"
+                   FontAttributes="Bold" />
+
+            <Label Text="Data da hospedagem:" />
+            <DatePicker x:Name="dpData"
+                        Format="dd/MM/yyyy" />
+
+            <Label Text="Quantidade de hóspedes:" />
+            <Stepper x:Name="stpHospedes"
+                     Minimum="1"
+                     Maximum="10"
+                     Increment="1"
+                     Value="1" />
+
+            <Label Text="{Binding Source={x:Reference stpHospedes}, Path=Value, StringFormat='Hóspedes: {0:F0}'}"
+                   FontAttributes="Italic" />
+
+            <Label Text="Tipo de quarto:" />
+            <Picker x:Name="pkTipoQuarto"
+                    Title="Selecione o tipo de quarto">
+                <Picker.Items>
+                    <x:String>Standard</x:String>
+                    <x:String>Luxo</x:String>
+                    <x:String>Master</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Button Text="Calcular Reserva"
+                    Clicked="OnCalcularClicked" />
+
+            <Label x:Name="lblResultado"
+                   Text="Informe os dados e toque em Calcular."
+                   FontSize="14"
+                   TextColor="Gray"
+                   LineBreakMode="WordWrap" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
